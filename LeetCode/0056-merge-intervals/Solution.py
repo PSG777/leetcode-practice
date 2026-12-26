@@ -1,12 +1,17 @@
 class Solution:
-    def merge(self, intervals: list[list[int]]) -> list[list[int]]:
-        intervals.sort()
-        merged = []
+    def merge(self, intervals: List[List[int]]) -> List[List[int]]:
+        if not intervals:
+            return []
 
-        for start, end in intervals:
-            if not merged or start > merged[-1][1]:
-                merged.append([start, end])
+        intervals.sort()
+        merged = [intervals[0]]
+
+        for current in intervals[1:]:
+            last_end = merged[-1][1]
+
+            if current[0] <= last_end:
+                merged[-1][1] = max(last_end, current[1])
             else:
-                merged[-1][1] = max(merged[-1][1], end)
+                merged.append(current)
 
         return merged
